@@ -76,6 +76,7 @@ def solve(raw):
     t = int(tokens[0])
     pos = 1
     out = []
+    append = out.append
     for _ in range(t):
         r = int(tokens[pos])
         c = int(tokens[pos + 1])
@@ -85,9 +86,9 @@ def solve(raw):
         pos += r
         stride = c + 1
         if data.count(35) * 20 > len(data) * 7:  # walls over 35%
-            out.append(str(solve_bfs(data, stride)))
+            append(str(solve_bfs(data, stride)))
         else:
-            out.append(str(solve_bit(data, stride)))
+            append(str(solve_bit(data, stride)))
     return "\n".join(out) + "\n"
 
 
